@@ -11,8 +11,9 @@ This page holds the downloads only. The app is in an early test (alpha): expect 
 2. Download `FSMapCompanionApp-win-Portable.zip` and unzip it into any folder you like.
 3. Run `FS Map Companion.exe` in that folder. Windows may warn that the app is unknown: choose
    More info, then Run anyway.
-4. Get the map: open the newest release whose tag starts with `map`, and follow its install
-   steps. The map is about 3.5 GB to download and 6.5 GB on disk.
+4. Get the map: open the newest release whose tag starts with `map`, download `install-map.ps1`,
+   right-click it and choose Run with PowerShell. It downloads the map (about 3.5 GB), installs it
+   where the app looks, and says when it is done.
 
 The app updates itself: Help menu, Check for updates. It also looks for an update when it starts.
 Your settings and the map stay where they are.
