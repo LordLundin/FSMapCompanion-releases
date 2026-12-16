@@ -20,9 +20,10 @@ The app is in an early test (alpha): expect rough edges.
    is, and restarts with the map when it is done. A download that is stopped or broken goes on
    where it stopped: Help menu, Download map.
 
-The app updates itself: Help menu, Check for updates. It also looks for an update when it starts.
-Your settings and the map stay where they are. When a newer map comes out, the app says so at
-start.
+The app updates itself: Help menu, Check for updates. It also looks for an update when it starts,
+and opens the update window when there is one. Your settings and the map stay where they are.
+When a newer map comes out, the app opens the map window at start, after the update window if
+there is an update too.
 
 ## A quick tour
 
@@ -134,10 +135,21 @@ Ctrl with comma opens the settings. They are saved in `settings.json` in
 
 ### General
 
-- **Distance unit**: nautical miles, kilometres or miles, for every distance spoken. The step sizes
-  and scanner ranges are the same numbers in each: in kilometres, Shift with Up and Down go 0.1,
-  0.25, 0.5, 1, 2, 5 kilometres and on up to 100. A change keeps you where you are, on the same
-  step size of the list. Settings that are a distance show in it too.
+- **Distance unit**: nautical miles, kilometres or miles, for every distance spoken. Each unit
+  has its own step sizes and scanner ranges in round numbers, reaching about as far as the
+  nautical miles do:
+  - Steps in nautical miles: 0.1, 0.25, 0.5, 1, 2, 5, 10, 25, 50 and 100.
+  - Steps in kilometres: 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100 and 200.
+  - Steps in miles: 0.1, 0.3, 0.6, 1, 2, 5, 10, 30, 60 and 120.
+  - Scanner ranges in nautical miles: 2, 5, 10, 25, 50, 100 and 200.
+  - Scanner ranges in kilometres: 5, 10, 20, 50, 100, 200 and 400.
+  - Scanner ranges in miles: 2, 5, 10, 30, 60, 120 and 240.
+
+  A change keeps you where you are, on the same place in each list: a 5 nautical mile step
+  becomes 10 kilometres or 5 miles. Settings that are a distance show in it too. The lists can be
+  changed in the settings file: `StepSizesNauticalMiles` and `ScannerRangesNauticalMiles`, and for
+  the other units `StepSizesInUnits` and `ScannerRangesInUnits`, each as long as the nautical-mile
+  list. A unit without a list of its own uses the nautical-mile one, converted.
 - **Speech speed, characters per second**: roughly how fast your screen reader speaks. While you
   hold a key, the app reckons from it when a name has been said and the next may follow. Raise it
   if there are pauses between names; lower it if names are cut short.
