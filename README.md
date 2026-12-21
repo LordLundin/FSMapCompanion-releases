@@ -39,16 +39,32 @@ in. Long steps are for crossing countries. Short steps let you explore a town or
 Smaller things become worth mentioning as you zoom in. Distances are in nautical miles unless you
 choose kilometres or miles in the settings.
 
-Tab switches to walk mode. Now Up goes forward, Down backwards, and Left and Right turn you.
-Shift+Left and Shift+Right make finer turns. Directions and sounds turn with you: ahead is the
-way you face. In grid mode, ahead is always north. Tab switches back.
+Tab switches to walk mode. Now Up goes forward, Down backwards, and Left and Right step sideways
+without turning. Ctrl+Left and Ctrl+Right turn you to the next 45 degrees, Shift+Left and
+Shift+Right turn 10 degrees, and Ctrl+Shift+Left and Ctrl+Shift+Right 1 degree. Directions and
+sounds turn with you: ahead is the way you face. Alt+Up says your heading. In grid mode, ahead
+is always north.
+
+Tab again switches to aircraft mode, an early test of the flight simulator link (Microsoft Flight
+Simulator 2020). The cursor jumps to your aircraft and moves with it about once a second, saying
+what you cross as a held arrow key would. Ahead is the aircraft's nose, as in walk mode with the
+heading coming from the simulator: the letters round S look ahead, to the right, behind and to
+the left of the nose, directions are said in degrees, and the sounds are placed round the nose.
+Entering says the heading once ("Aircraft mode, heading 087"); it is not said as it changes, but
+Alt+Up says it, and Ctrl+Shift+Space with the rest of the state. The other keys work as in grid
+mode. Moving the cursor yourself, with an arrow key or a jump, goes back to grid mode. Without the
+simulator it says "No simulator" and stays north up, and follows once the simulator is there. Tab once more returns to grid mode;
+Shift+Tab goes through the modes the other way.
 
 ### Get your bearings
 
 Press the grave accent key (`) for a full description of where you are. The number row reads
 one level at a time: 1 is usually the country, followed by its state or county, municipality,
-town and district. The number of levels varies by country. Shift+Space reads your coordinates;
-Ctrl+Shift+Space reads your mode, heading, step size and active overlays.
+town and district. The number of levels varies by country. F reads the height of the
+ground where you are, or at sea the depth, and the full description ends with it. Ctrl+F says
+the highest ground within one step around you, the square one step across: how high, how far
+and which way, or "here" when you are on it; at sea the shallowest, as a depth. The cursor stays
+put. All three need the height data. Shift+Space reads your coordinates; Ctrl+Shift+Space reads your mode, heading, step size and active overlays.
 
 For a quick look towards something, use the letters around S. W looks north, D east, X south
 and A west; Q, E, Z and C look into the corners. S asks for the nearest border in any direction.
@@ -59,7 +75,16 @@ and A left.
 - Shift with it adds states and counties, smaller bays and lakes.
 - Ctrl with it looks down to municipalities.
 - Alt with it finds a chosen kind of thing. It starts on rivers; Alt+PageDown and Alt+PageUp
-  change the kind. Alt+S asks for the nearest of that kind in any direction.
+  change the kind. Alt+S asks for the nearest of that kind in any direction. Alt with a letter
+  says its own direction, such as "east" or "to the right", only for what lies on your way: keep
+  going and you cross it. Something found off to the side is said where it really is, such as
+  "east-northeast" or in degrees. Of something on your way and something off to the side, the
+  nearer is said. Every kind looks as
+  far as the Scanner far reach setting, over sea and land alike, and beyond that says there is
+  none within that distance. Seas and bays asked from the sea answer with the next sea or bay,
+  across any land between. The last kind is Height: it finds the nearest ground that way 1,000
+  feet (250 metres) higher or lower than where you stand, and says its height, how far and which
+  way; the sea floor does not count. It needs the height data.
 
 For example, D might tell you the sea is east, while Ctrl+D finds the edge of your municipality
 before you get there. These answers stay the same when you change zoom or overlays.
@@ -80,24 +105,48 @@ Overlays choose what gets mentioned and heard as you move:
 
 - Ctrl+1 switches Political on or off: states, counties, municipalities and towns.
 - Ctrl+2 switches Water on or off: rivers and lakes, with smaller ones included as you zoom in.
-- Both can be on. With neither on, you get a general view: countries, seas, big cities and the
-  largest rivers and lakes. Even with Water off, rivers at least 300 km long and lakes of at
-  least 100 square kilometres still count.
+- Ctrl+3 switches Transport on or off: motorways, trunk and main roads, named and heard from where
+  they run, with a sound when you cross one; and railways, named when you cross one and heard as a
+  passing train.
+- Ctrl+4 switches Terrain on or off: mountain ranges and peaks, named when wide enough for your
+  step (a peak counts by its height), and one soft constant tone whose pitch is the height of the ground
+  under you, low for low and high for high, lower than the sea's note below sea level. At sea it
+  follows the sea floor instead: lower the deeper the water. A lake has the height of its
+  shore; on the few deep lakes whose floors are known (Baikal, the Great Lakes) the tone sinks
+  with the depth as at sea, and F says the depth. When you stop after holding a key, the height comes first:
+  "54 metres. Sweden, Västra Götaland County". A single step says the height first when the
+  number is not the one last said, rounded to three figures. While you hold a key, crossing a
+  height line says it, "500 metres", among the names and after them: the lines are 50 metres
+  (200 feet) apart at steps up to half a mile, 100 (500) at 1 and 2 miles, 250 (1,000) at 5 and
+  10, 500 (2,000) at 25, and 1,000 (3,000) at 50 and 100. A step that went over ground at least
+  one line higher than both its ends says the top: "Passed 2,880 metres". At sea no height is
+  said. Round you, short clicks tell where the ground rises or falls: each eighth of the compass
+  where the ground within hearing reach is one height line higher or lower than where you stand
+  clicks from where that begins, one click at a time, clockwise from north, then a short pause,
+  round and round, whether you move or stand. Louder is nearer. The click's pitch is the tallest
+  ground that way, or the lowest where it falls, on the same scale as the tone. At most four
+  directions click, the nearest; on level ground none. It needs the height data. Shift+F picks
+  which ground clicks: higher ground only (for climbing a range), lower ground only, both (at
+  first), or off; the app says the choice and remembers it. The Options menu has the same choice.
+- Several can be on. With none on, you get a general view: countries, seas, big cities, motorways
+  and the largest rivers and lakes. Even with Water off, rivers at least 300 km long and lakes of
+  at least 100 square kilometres still count.
 
 Overlays affect what the map tells you by itself. You can always ask about everything else.
 
 ### Find somewhere and go there
 
 The scanner is a list of things around your cursor. PageDown and PageUp browse its items,
-nearest first. Ctrl with those keys changes category, such as Places, Rivers or Parks; Shift
-with them changes kind within that category. End repeats the current item and its distance.
+nearest first. Ctrl with those keys changes category: Places, Water, Land or Transport; Shift
+with them changes kind within that category, such as cities, rivers or railways. Coming back to a
+category lands on the kind you last picked in it, until the app closes. End repeats the current item and its distance.
 Home jumps to it. On an area, Home goes to the nearest point; press it again once inside to
 reach its centre. Backspace returns to where the last jump started.
 
 Delete scans again from your new position. Alt+Home increases the search range; Alt+End reduces
 it. This range is separate from your step size.
 
-Ctrl+F searches for a name nearby; Ctrl+Shift+F starts a search of the whole map. Browse the
+Ctrl+Home searches for a name nearby; Ctrl+Shift+Home starts a search of the whole map. Browse the
 results with PageDown and PageUp, then press Home to go. You can also enter coordinates in the
 search box to jump straight there.
 
@@ -124,9 +173,6 @@ and no connection to the simulator.
 
 The map has gaps and oddities. One river may appear under two names, and dry riverbeds count as
 rivers. Empty desert can be empty of names too.
-Alt's searches have inconsistent limits: places stop at 500 nautical miles, peaks at 300, while
-others stop at the coast or have no distance limit. Its Water kind means inland water areas,
-including lakes and sometimes the surface of wide rivers. These rough edges are still being fixed.
 
 ## Settings
 
@@ -135,6 +181,43 @@ Ctrl with comma opens the settings. They are saved in `settings.json` in
 
 ### General
 
+- **Speech speed, characters per second**: roughly how fast your screen reader speaks. While you
+  hold a key, the app reckons from it when a name has been said and the next may follow. Raise it
+  if there are pauses between names; lower it if names are cut short.
+- **Held keys do not cut speech**: on, Windows' repeats of a key held on the map are kept from the
+  screen reader, so they do not cut each name short; a new key press still stops speech. Turn it
+  off if another program that watches the keyboard misbehaves while you hold a key.
+- **Speak only when focused**: on, the app speaks only while its own window has the focus, so
+  it stays quiet while you fly with the simulator in front; what it would have said meanwhile is
+  dropped, not saved up. The sounds play on. Off at first. F5 and the Options menu switch it too.
+- **Names**: which name of a place is spoken. English is the English name where the map has one,
+  else the local one; Local is the name as written where the place is.
+- **Say position in lists**: whether each item of a list, such as the scanner's, ends with its
+  place in the list, such as "3 of 12".
+- **Check for updates at start**: look for a new version of the app, and a newer map, a moment
+  after starting, and say so only
+  if there is one.
+- **Include test releases**: updates include test versions, not only finished ones.
+- **Start at**: where the cursor is when the app opens. Fixed place is Trollhättan in Sweden, or
+  the place in `StartPosition` in the settings file. Last position is where the cursor was when
+  you last closed the app. Random town is a city or town anywhere in the world, each as likely as
+  the next, so you land somewhere with a name; the app says it first. Without a map it is the
+  fixed place.
+
+### Map
+
+- **Headings**: true or magnetic, for every heading and bearing said in degrees: walk mode's
+  heading, the aircraft's, Alt+Up and "7 nautical miles at 084 degrees" (with Directions on Bearing). Magnetic is from the
+  World Magnetic Model where the cursor is, and on the aircraft from the simulator, so it matches
+  the cockpit; with magnetic, walk mode's 45-degree turns land on round magnetic numbers. Compass
+  words such as "northeast", the map and the sounds stay true. True at first. The Options menu has
+  it too.
+- **Directions**: how a direction is said when you have a heading (walk mode, and aircraft mode on
+  the nose). Bearing, the start, is from north, true or magnetic as Headings says: "7 nautical
+  miles at 084 degrees". Relative is from your heading, in whole degrees: "7 nautical miles, 30
+  degrees right", "120 degrees left", or just "ahead" or "behind". It covers every direction said:
+  the scanner, bookmarks, where am I, the highest ground and the Alt keys. Alt+Up still says the
+  heading. Grid mode keeps north, east and the rest either way. The Options menu has it too.
 - **Distance unit**: nautical miles, kilometres or miles, for every distance spoken. Each unit
   has its own step sizes and scanner ranges in round numbers, reaching about as far as the
   nautical miles do:
@@ -150,21 +233,7 @@ Ctrl with comma opens the settings. They are saved in `settings.json` in
   changed in the settings file: `StepSizesNauticalMiles` and `ScannerRangesNauticalMiles`, and for
   the other units `StepSizesInUnits` and `ScannerRangesInUnits`, each as long as the nautical-mile
   list. A unit without a list of its own uses the nautical-mile one, converted.
-- **Speech speed, characters per second**: roughly how fast your screen reader speaks. While you
-  hold a key, the app reckons from it when a name has been said and the next may follow. Raise it
-  if there are pauses between names; lower it if names are cut short.
-- **Held keys do not cut speech**: on, Windows' repeats of a key held on the map are kept from the
-  screen reader, so they do not cut each name short; a new key press still stops speech. Turn it
-  off if another program that watches the keyboard misbehaves while you hold a key.
-- **Names**: which name of a place is spoken. English is the English name where the map has one,
-  else the local one; Local is the name as written where the place is.
-- **Check for updates at start**: look for a new version of the app, and a newer map, a moment
-  after starting, and say so only
-  if there is one.
-- **Include test releases**: updates include test versions, not only finished ones.
-
-### Map
-
+- **Height unit**: feet or metres, for every height spoken.
 - **Starting step size**: the step the cursor starts with, from the step sizes Shift with Up and
   Down move between.
 - **Held key steps per second**: how fast the cursor steps while you hold an arrow key. A held key
@@ -172,8 +241,8 @@ Ctrl with comma opens the settings. They are saved in `settings.json` in
 - **Passed places said down to level**: while you hold a key, a place you went right through
   before it could be named is said as "Passed Denmark". 1 does so for countries and seas only, 2
   for the level under them too, and so on; 0 never.
-- **Walk mode turn**: how many degrees Left and Right turn in walk mode.
-- **Walk mode fine turn**: how many degrees Shift with Left or Right turns in walk mode.
+- **Walk mode turn**: how many degrees Shift with Left or Right turns in walk mode.
+- **Walk mode fine turn**: how many degrees Ctrl and Shift with Left or Right turn in walk mode.
 - **Announce changes down to level**: how far down where you are a step announces changes. 1 is
   the country, then the region, and so on down.
 - **Smallest feature spoken, in steps**: a step speaks of what is at least this many steps wide
@@ -186,42 +255,68 @@ Ctrl with comma opens the settings. They are saved in `settings.json` in
   as the one above. Where am I and the number keys always say every level.
 - **Scanner range**: how far the scanner looks, in the distance unit. Further takes longer in busy
   places. Alt with Home and End change it too.
-- **Scanner item numbers**: whether each scanner item ends with its place in the list, such as
-  "3 of 12".
 - **Scanner far reach**: beyond the range, the scanner always offers the nearest few towns and
-  cities up to this far. 0 offers nothing beyond the range.
+  cities up to this far. 0 offers nothing beyond the range. Alt with a letter looks this far too,
+  or as far as the scanner range if that is further.
 
 ### Audio
 
 The sounds work like a camera above the map. The step size is the zoom: a small step is close to
 the ground, a large step high above it. Rivers and the sea are placed around you, binaurally with
 headphones: ahead, behind, to either side, and below. In grid mode, ahead is north; in walk mode,
-the way you face.
+the way you face; in aircraft mode, the aircraft's nose.
 
-There is as much sound at every step size; the step size only decides what competes for it:
+F3 turns all map sound up, F2 down, and F4 mutes it or brings it back; each says the new
+volume in percent, or "Muted". F3 while muted brings back the volume before. Speech is never
+changed.
 
-- One sound for what you are on: the sea at sea, a faint sound on land, and a lake's on a lake
-  wide enough for the overlays switched on.
-- A few placed sounds, three unless you change it: of the rivers and lakes within reach, the sea
-  heard from land and land heard from the water, the widest play, then the nearest.
+There is as much sound at every step size, and as loud; the step size only decides what competes
+for it. The sounds are balanced by importance: what lies near you is loudest, the crossing sounds
+sit under it, and what you are on is the quiet background.
+
+- What lies near you, placed where it is: a river, a city, a lake from its shore, the sea from
+  land, land from the water. Right beside you (within a fifth of a step) the loudest; at the edge
+  of reach about a third as loud.
+- One quiet sound for what you are on: the sea at sea, land on land, a lake on a lake wide enough
+  for the overlays switched on, all as loud to the ear.
+- A few placed sounds of each kind, three unless you change it: of the rivers within reach the
+  widest play, then the nearest, and so of the cities and towns, the lakes and the motorways. The
+  sea heard from land and land heard from the water are one more each.
+  A city or town is heard from where it lies, by its size: a town's traffic, a big city's horns
+  and crowds from half a million people, a megacity's din from five million. A place whose
+  population the map does not know sounds by its kind, a city as a town.
 - A short sound when you cross a line that has no sound of its own: a country border, a border
-  inside a country, the coast, and a whole degree of latitude or longitude.
+  inside a country, the coast, a whole degree of latitude or longitude, and with Transport on a
+  road. Once a step at most for each, under what lies near you, the coast the softest.
 
-The overlays pick what sounds, as they pick what steps speak. Ctrl with 1 switches Political on
-or off, Ctrl with 2 Water; several can be on at once, and the app remembers them. With none on,
-General applies. Water has lakes and rivers, as many as the step size lets through. Without
+The overlays pick what sounds, as they pick what steps speak. Ctrl+1 switches Political on
+or off, Ctrl+2 Water, Ctrl+3 Transport, Ctrl+4 Terrain; several can be on at once, and the app remembers
+them. With none on, General applies. Water has lakes and rivers, as many as the step size lets
+through. Without
 Water, whatever else is on, only the great ones are heard and spoken, at every step size: rivers
-at least 300 km long and lakes of at least 100 square km. General has the widest cities too.
-Political has the borders inside a country, for levels at least about a step wide, and the towns.
-The sea, the country border and the coast sound whatever is on. The overlays never
-change what a key you ask with answers: the border keys, where am I, the number keys and the
+at least 300 km long and lakes of at least 100 square km. General has the widest cities too,
+spoken and heard. Political has the borders inside a country, for levels at least about a step
+wide, and the towns, villages and districts, spoken and heard as the step size lets them through.
+Transport has the motorways, trunk and main roads, and the railways, spoken, heard from their nearest point (a motorway
+a little louder than a main road) and with a sound when a step crosses one long enough for the
+step size. General names a
+motorway only when nothing else it speaks is within the step, and plays no road sound. The sea,
+the country border and the coast sound whatever is on. The overlays never change what a key you
+ask with answers: the border keys, where am I, the number keys and the
 scanner say the same whatever is switched on.
 
 While you hold a key, the sounds slide between the steps instead of jumping, so a river you pass
 swings round you. The way between two steps is checked: land or a country crossed and left again
 within one step still sounds, at the moment you pass it.
 
-- **Sound volume**: how loud all the map's sounds are, in percent.
+- **Sound volume**: how loud all the map's sounds are, in percent. F2 and F3 change it too, and F4
+  mutes.
+- **Head**: the head the sounds are placed around, with headphones. Everyone's ears differ, and
+  one head may make ahead and behind easier to tell apart for you than another. Built-in is Steam
+  Audio's own; Head 1 to Head 9 are nine real people's heads, measured, chosen to differ from
+  each other as much as possible. A head chosen is heard at once. The Test button beside it sends
+  a sound slowly round you twice, saying front, right, behind and left as it passes each; choose
+  another head while it plays to compare. Escape or the button again stops it.
 - **Sounds heard within, in steps**: how far away a river or the sea is heard, counted in steps of
   the current size. At 2 and a 5-mile step, things within 10 miles are heard. Louder the nearer they
   are.
@@ -231,9 +326,9 @@ within one step still sounds, at the moment you pass it.
 - **Extra sound detail**: how many step sizes finer than speech the sounds listen. At 1 and a
   50-mile step, you hear the rivers speech would name at a 25-mile step. 0 hears only what speech
   would name.
-- **Placed sounds at once**: how many things heard from a side play at the same time: rivers,
-  lakes, the sea heard from land and land heard from the water. When more are within reach, the sea
-  and land come first, then the widest, then the nearest. 0 plays none.
+- **Placed sounds of each kind at once**: how many things of one kind heard from a side play at
+  the same time: so many rivers, so many cities and towns, so many lakes, so many motorways. When
+  more of a kind are within reach, the widest play, then the nearest. 0 plays none.
 - **Placed sound kept until another is wider by, percent**: a placed sound that is playing keeps
   its place until another within reach is this much wider, so the sounds do not swap back and forth
   as you move. 0 always plays the widest.
@@ -242,31 +337,27 @@ within one step still sounds, at the moment you pass it.
   Further off, it is one sound from its nearest point. Only the nearest river is heard both ways;
   any other this near is one sound from its nearest point. Below 1-mile steps it grows with the least
   reach. 0 always plays one sound at the nearest point. The river you are on always plays.
-- **Narrower rivers quieter, percent per halving**: a shorter river sounds quieter than a long one
-  as near, by this much each time it is half as long, so the Nile stands out over a dry riverbed
-  beside it. Distance still matters most. 0 plays every river alike.
-- **Land sound, percent**: how loud the faint sound of land is. From the water, at sea or on a lake,
-  land is heard from the nearest shore, or from both sides of a strait, as loud as this right at the
-  shore and quieter further off. 0 makes land silent.
-- **Lake sound, percent**: how loud the lake you are on is, all around you. As loud as the land by
-  default. A lake beside you is heard from its shore as loud as this right at the shore, quieter
-  further off. 0 makes it silent.
-- **Sea sound, percent**: how loud the sea you are on is, all around you. At the default a little
-  louder than the land. The sea heard from land is never louder than the land sound. 0 makes it
-  silent.
-- **Rivers and lakes sound, percent**: how loud rivers heard from their side play, all of them
-  together at most. At the default, two thirds of the land sound, a river beside you sits clearly
-  under the land you stand on. With the Water overlay on, a river's water under you plays under the
-  land sound, sharing this level with the rivers around. Rivers also grow quieter as you zoom out,
-  and fall silent once short against the step size. A lake beside you goes by the lake sound
-  instead. 0 silences them.
+- **Land sound, percent**: how loud the quiet sound of the land you are on is. 0 makes land silent.
+- **Lake sound, percent**: how loud the lake you are on is, all around you. By default as loud to
+  the ear as the land. 0 makes it silent.
+- **Sea sound, percent**: how loud the sea you are on is, all around you. By default as loud to
+  the ear as the land. 0 makes it silent.
+- **Height tone, percent**: how loud the tone of the Terrain overlay is, whose pitch is the height
+  of the ground. 0 makes it silent.
+- **Height clicks**: which ground the clicks of the Terrain overlay mark: higher ground, lower
+  ground, both, or off. Shift+F and the Options menu change it too.
+- **Rivers and lakes sound, percent**: how loud a river right beside you plays; also a lake from
+  its shore, the sea heard from land and land heard from the water. Further off quieter, about a
+  third as loud at the edge of reach; a much shorter river a little quieter. Everything near you
+  together is never more than about twice this. A river nearly too short for the step fades out
+  as you zoom out. 0 silences them.
+- **Cities, towns and roads sound, percent**: how loud a city or town heard from where it lies,
+  or a road with Transport on, plays right beside you, by default as a river; quieter further off,
+  and a small town a little quieter than a big city as near. 0 silences them.
 - **Crossing sounds, percent**: how loud the short sounds of lines crossed play: the coast, the
-  borders and the degree lines. 0 silences them.
+  borders, the degree lines and motorways. 0 silences them.
 - **Sound updates per second while moving**: how often the sounds are placed anew between two
   steps, so they slide. 0 moves them once per step, in a jump.
-- **Loudness zoomed all the way out, percent**: how loud sounds are at the largest step against
-  the smallest. Zoomed out, you are high above the map, so everything sounds further away. The
-  change is spread evenly over the step sizes.
 - **Listening height, in steps**: how high above the map you hover, in steps of the current size.
   A river right beneath you is heard from straight below, one further off from lower ahead. 0 puts
   everything level with you.
@@ -282,4 +373,6 @@ within one step still sounds, at the moment you pass it.
 ## Licences
 
 The app is free software under the GPL-3.0. Map data © OpenStreetMap contributors, under the
-ODbL; borders and coastlines from Natural Earth. Placeholder sounds by Kenney (CC0).
+ODbL; borders and coastlines from Natural Earth. Placeholder sounds by Kenney (CC0). The heads
+of the Head setting are from the HUTUBS HRTF database (F. Brinkmann et al., TU Berlin, Huawei and
+Sennheiser; CC BY 4.0).
